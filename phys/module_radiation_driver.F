@@ -98,6 +98,7 @@ CONTAINS
               , lradius,iradius                                           &
 #endif
               , cldfra_dp, cldfra_sh                                      &
+              , cld                                                       & ! w2id
               , re_cloud, re_ice, re_snow                                 &
               , has_reqc, has_reqi, has_reqs                              &
               , PB                                                        &
@@ -283,6 +284,7 @@ CONTAINS
    USE module_model_constants
    USE module_wrf_error , ONLY : wrf_err_message
    USE module_state_description, ONLY : nuwrf4icescheme
+   USE module_state_description, ONLY : IVANR_MICRO                    ! w2id
 
 ! *** add new modules of schemes here
 
@@ -845,6 +847,7 @@ CONTAINS
                                                        cldfra_sh, &
                                                        cldfra_bl
 
+   REAL, DIMENSION(ims:ime,kms:kme,jms:jme), INTENT(IN):: cld               ! w2id
 !..G. Thompson
    REAL, DIMENSION(ims:ime,kms:kme,jms:jme), INTENT(INOUT):: re_cloud, re_ice, re_snow
    INTEGER, INTENT(INOUT):: has_reqc, has_reqi, has_reqs
@@ -1947,6 +1950,7 @@ CONTAINS
                  ,XTIME=xtime,JULIAN=julian                         &
                  ,JULYR=julyr,JULDAY=julday                         &
                  ,GFDL_LW=gfdl_lw,GFDL_SW=gfdl_sw                   &
+                 ,CLD=cld,USE_CLD=(mp_physics==IVANR_MICRO)         &       ! w2id
                  ,CFRACL=cfracl,CFRACM=cfracm,CFRACH=cfrach         &
                  ,ACFRST=acfrst,NCFRST=ncfrst                       &
                  ,ACFRCV=acfrcv,NCFRCV=ncfrcv                       &
@@ -2807,6 +2811,7 @@ CONTAINS
                  ,XTIME=xtime,JULIAN=julian                         &
                  ,JULYR=julyr,JULDAY=julday                         &
                  ,GFDL_LW=gfdl_lw,GFDL_SW=gfdl_sw                   &
+                 ,CLD=cld,USE_CLD=(mp_physics==IVANR_MICRO)         &       ! w2id
                  ,CFRACL=cfracl,CFRACM=cfracm,CFRACH=cfrach         &
                  ,ACFRST=acfrst,NCFRST=ncfrst                       &
                  ,ACFRCV=acfrcv,NCFRCV=ncfrcv                       &
